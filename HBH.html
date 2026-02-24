@@ -3,225 +3,192 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HBH Registration Form</title>
+<title>HOPE BOYS ENTERPRISE - Registration</title>
+
 <style>
-  body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(to right, #6a11cb, #2575fc);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-  }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 1.5s ease-in-out;
+}
 
-  .container {
-    background: #fff;
-    padding: 30px 40px;
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    max-width: 600px;
-    width: 100%;
-  }
+/* Transparent Glass Form */
+.container {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 30px 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  max-width: 600px;
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.3);
+}
 
-  h2 {
-    text-align: center;
-    margin-bottom: 25px;
-    color: #333;
-  }
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #000;
+}
 
-  label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: 600;
-  }
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #000;
+}
 
-  input[type="text"], input[type="password"], input[type="email"],
-  input[type="tel"], input[type="date"], select, textarea {
-    width: 100%;
-    padding: 10px 15px;
-    margin-bottom: 15px;
-    border: 2px solid #ddd;
-    border-radius: 8px;
-    transition: 0.3s;
-    font-size: 16px;
-  }
+input, select, textarea {
+  width: 100%;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  border: 2px solid rgba(0,0,0,0.2);
+  border-radius: 8px;
+  font-size: 16px;
+  transition: 0.3s;
+  background: rgba(255,255,255,0.6);
+}
 
-  input:focus, select:focus, textarea:focus {
-    border-color: #2575fc;
-    outline: none;
-    box-shadow: 0 0 5px #2575fc;
-  }
+input:focus, select:focus, textarea:focus {
+  border-color: #2575fc;
+  outline: none;
+  box-shadow: 0 0 5px #2575fc;
+}
 
-  input[type="radio"], input[type="checkbox"] {
-    margin-right: 5px;
-    transform: scale(1.2);
-    margin-bottom: 5px;
-  }
+textarea {
+  resize: none;
+}
 
-  .checkbox-group, .radio-group {
-    margin-bottom: 15px;
-  }
+.strength {
+  height: 10px;
+  border-radius: 5px;
+  background: #ddd;
+  margin-top: -10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
 
-  .strength {
-    height: 10px;
-    border-radius: 5px;
-    background: #ddd;
-    margin-top: -10px;
-    margin-bottom: 15px;
-    overflow: hidden;
-  }
+.strength-bar {
+  height: 100%;
+  width: 0%;
+  transition: 0.3s;
+}
 
-  .strength-bar {
-    height: 100%;
-    width: 0%;
-    transition: 0.3s;
-  }
+.strength-text {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
 
-  .strength-text {
-    font-size: 14px;
-    margin-bottom: 15px;
-  }
+button {
+  width: 100%;
+  padding: 12px;
+  background: #2575fc;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
 
-  button {
-    width: 100%;
-    padding: 12px;
-    background: #2575fc;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 18px;
-    cursor: pointer;
-    transition: 0.3s;
-  }
-
-  button:hover {
-    background: #6a11cb;
-  }
-
-  .modal {
-    display: none;
-    position: fixed;
-    z-index: 999;
-    left: 0; top: 0;
-    width: 100%; height: 100%;
-    background-color: rgba(0,0,0,0.6);
-    justify-content: center;
-    align-items: center;
-  }
-
-  .modal-content {
-    background: #fff;
-    padding: 30px 40px;
-    border-radius: 15px;
-    text-align: center;
-    max-width: 400px;
-  }
-
-  .close-btn {
-    margin-top: 20px;
-    padding: 10px 20px;
-    background: #2575fc;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-
-  .close-btn:hover {
-    background: #6a11cb;
-  }
+button:hover {
+  background: #6a11cb;
+}
 </style>
 </head>
+
 <body>
 
 <div class="container">
-  <h2>HBH Registration</h2>
-  <form id="registrationForm">
-    
-    <label>First Name</label>
-    <input type="text" id="fname" required>
+<h2>HBH Registration Form</h2>
 
-    <label>Last Name</label>
-    <input type="text" id="lname" required>
+<form id="registrationForm">
 
-    <label>Password</label>
-    <input type="password" id="password" required>
-    <div class="strength">
-      <div class="strength-bar" id="strengthBar"></div>
-    </div>
-    <div class="strength-text" id="strengthText">Enter a strong password</div>
+<label>First Name</label>
+<input type="text" required>
 
-    <label>Confirm Password</label>
-    <input type="password" id="confirm" required>
+<label>Last Name</label>
+<input type="text" required>
 
-    <label>Email</label>
-    <input type="email" id="email" required>
+<label>Username</label>
+<input type="text" required>
 
-    <label>Mobile</label>
-    <input type="tel" id="mobile" required>
+<label>Password</label>
+<input type="password" id="password" required>
 
-    <label>Address</label>
-    <textarea id="address" rows="4" required></textarea>
-
-    <div class="radio-group">
-      <label>Gender</label>
-      <input type="radio" name="gender" value="male"> Male
-      <input type="radio" name="gender" value="female"> Female
-    </div>
-
-    <div class="checkbox-group">
-      <label>Sports you love</label>
-      <input type="checkbox" value="football"> Football
-      <input type="checkbox" value="basketball"> Basketball
-      <input type="checkbox" value="volleyball"> Volleyball
-      <input type="checkbox" value="cricket"> Cricket
-      <input type="checkbox" value="hockey"> Hockey
-      <input type="checkbox" value="tennis"> Tennis
-      <input type="checkbox" value="swimming"> Swimming
-    </div>
-
-    <label>Date of Birth</label>
-    <input type="date" id="dob" required>
-
-    <label>Country</label>
-    <select id="country" required>
-      <option value="">Select your country</option>
-      <option value="India">India</option>
-      <option value="Afghanistan">Afghanistan</option>
-      <option value="France">France</option>
-      <option value="United States">United States</option>
-      <option value="United Kingdom">United Kingdom</option>
-      <option value="Canada">Canada</option>
-      <option value="Australia">Australia</option>
-      <option value="Germany">Germany</option>
-      <option value="Japan">Japan</option>
-      <option value="Brazil">Brazil</option>
-    </select>
-
-    <label>Upload Image</label>
-    <input type="file" id="fileupload">
-
-    <button type="submit">Register</button>
-  </form>
+<div class="strength">
+  <div class="strength-bar" id="strengthBar"></div>
 </div>
+<div class="strength-text" id="strengthText">Enter a strong password</div>
 
-<!-- Success Modal -->
-<div class="modal" id="successModal">
-  <div class="modal-content">
-    <h2>🎉 Registration Successful!</h2>
-    <p>Welcome aboard! Your registration is complete.</p>
-    <button class="close-btn" onclick="closeModal()">Close</button>
-  </div>
+<label>Confirm Password</label>
+<input type="password" required>
+
+<label>Email</label>
+<input type="email" required>
+
+<label>Phone Number</label>
+<input type="tel" required>
+
+<label>Date of Birth</label>
+<input type="date" required>
+
+<label>Gender</label>
+<select required>
+  <option value="">Select Gender</option>
+  <option>Male</option>
+  <option>Female</option>
+  <option>Other</option>
+</select>
+
+<label>Country</label>
+<select required>
+  <option value="">Select Country</option>
+  <option>India</option>
+  <option>USA</option>
+  <option>UK</option>
+  <option>Canada</option>
+  <option>Australia</option>
+</select>
+
+<label>Address</label>
+<textarea rows="3" required></textarea>
+
+<button type="submit">Register</button>
+
+</form>
 </div>
 
 <script>
+/* Light Interchanging Background Colors */
+const colors = [
+  "#BFEFFF",   // Light Sky Blue
+  "#98FB98",   // Light Lime Green
+  "#FFFACD"    // Light Yellow
+];
+
+let index = 0;
+
+function changeBackground() {
+  document.body.style.background = colors[index];
+  index = (index + 1) % colors.length;
+}
+
+setInterval(changeBackground, 3000);
+changeBackground();
+
+/* Password Strength Checker */
 const passwordInput = document.getElementById('password');
 const strengthBar = document.getElementById('strengthBar');
 const strengthText = document.getElementById('strengthText');
 
-function checkPasswordStrength(password) {
+passwordInput.addEventListener('input', () => {
   let strength = 0;
+  const password = passwordInput.value;
 
   if(password.length >= 8) strength++;
   if(/[A-Z]/.test(password)) strength++;
@@ -230,66 +197,21 @@ function checkPasswordStrength(password) {
   if(/[\W_]/.test(password)) strength++;
 
   if(strength <= 2){
-    strengthBar.style.width = '20%';
+    strengthBar.style.width = '30%';
     strengthBar.style.background = 'red';
     strengthText.textContent = 'Weak';
-  } else if(strength === 3 || strength === 4){
+  } 
+  else if(strength <= 4){
     strengthBar.style.width = '60%';
     strengthBar.style.background = 'orange';
     strengthText.textContent = 'Medium';
-  } else if(strength === 5){
+  } 
+  else {
     strengthBar.style.width = '100%';
     strengthBar.style.background = 'green';
     strengthText.textContent = 'Strong';
   }
-
-  return strength === 5;
-}
-
-passwordInput.addEventListener('input', () => {
-  checkPasswordStrength(passwordInput.value);
 });
-
-const form = document.getElementById('registrationForm');
-const modal = document.getElementById('successModal');
-
-form.addEventListener('submit', function(e) {
-  e.preventDefault();
-
-  const fname = document.getElementById("fname").value.trim();
-  const lname = document.getElementById("lname").value.trim();
-  const password = document.getElementById("password").value;
-  const confirm = document.getElementById("confirm").value;
-  const email = document.getElementById("email").value.trim();
-  const mobile = document.getElementById("mobile").value.trim();
-  const address = document.getElementById("address").value.trim();
-  const gender = document.querySelector('input[name="gender"]:checked');
-  const country = document.getElementById("country").value;
-
-  if(!fname || !lname || !password || !confirm || !email || !mobile || !address || !gender || !country) {
-    alert("❌ Please fill all required fields!");
-    return;
-  }
-
-  if(password !== confirm) {
-    alert("❌ Passwords do not match!");
-    return;
-  }
-
-  if(!checkPasswordStrength(password)) {
-    alert("❌ Password is not strong enough!");
-    return;
-  }
-
-  modal.style.display = "flex";
-  form.reset();
-  strengthBar.style.width = '0%';
-  strengthText.textContent = 'Enter a strong password';
-});
-
-function closeModal() {
-  modal.style.display = "none";
-}
 </script>
 
 </body>
