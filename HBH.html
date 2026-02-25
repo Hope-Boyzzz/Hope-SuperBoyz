@@ -1,217 +1,313 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HOPE BOYS ENTERPRISE - Registration</title>
+<title>HBH Hostel Portal</title>
 
 <style>
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transition: background 1.5s ease-in-out;
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background: linear-gradient(135deg,#1d2b64,#f8cdda);
+    overflow:hidden;
 }
 
-/* Transparent Glass Form */
-.container {
-  background: rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  padding: 30px 40px;
-  border-radius: 15px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-  max-width: 600px;
-  width: 100%;
-  border: 1px solid rgba(255,255,255,0.3);
+#introScreen{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:transparent;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
 }
 
-h2 {
-  text-align: center;
-  margin-bottom: 25px;
-  color: #000;
+#introScreen .intro-container{
+    text-align:center;
+    color:white;
+    opacity:0;
+    animation:fadeIn 1s ease forwards 0.5s,
+              fadeOut 1s ease forwards 6s;
 }
 
-label {
-  display: block;
-  margin-bottom: 5px;
-  font-weight: 600;
-  color: #000;
+#introScreen h2{
+    font-size:30px;
+    letter-spacing:5px;
+    margin-bottom:10px;
+    opacity:0;
+    animation:slideDown 1.5s ease forwards 1s;
 }
 
-input, select, textarea {
-  width: 100%;
-  padding: 10px 15px;
-  margin-bottom: 15px;
-  border: 2px solid rgba(0,0,0,0.2);
-  border-radius: 8px;
-  font-size: 16px;
-  transition: 0.3s;
-  background: rgba(255,255,255,0.6);
+#introScreen h1{
+    font-size:70px;
+    letter-spacing:8px;
+    text-transform:uppercase;
+    opacity:0;
+    animation:zoomIn 2s ease forwards 1.5s,
+               glow 2s ease-in-out infinite alternate 3s,
+               shake 0.3s infinite 4s;
 }
 
-input:focus, select:focus, textarea:focus {
-  border-color: #2575fc;
-  outline: none;
-  box-shadow: 0 0 5px #2575fc;
+#introScreen::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:transparent;
+    opacity:0;
+    animation:flash 0.5s ease 1s;
 }
 
-textarea {
-  resize: none;
+/* ================= FORMS ================= */
+.container{
+    width:350px;
+    margin:80px auto;
+    padding:30px;
+    background:transparent;
+    border-radius:15px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    animation:fadeIn 1s ease;
 }
 
-.strength {
-  height: 10px;
-  border-radius: 5px;
-  background: #ddd;
-  margin-top: -10px;
-  margin-bottom: 10px;
-  overflow: hidden;
+h2{
+    text-align:center;
 }
 
-.strength-bar {
-  height: 100%;
-  width: 0%;
-  transition: 0.3s;
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
 }
 
-.strength-text {
-  font-size: 14px;
-  margin-bottom: 15px;
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:#1d2b64;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
 }
 
-button {
-  width: 100%;
-  padding: 12px;
-  background: #2575fc;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  font-size: 18px;
-  cursor: pointer;
-  transition: 0.3s;
+button:hover{
+    background:#f8cdda;
+    color:black;
 }
 
-button:hover {
-  background: #6a11cb;
+.link{
+    text-align:center;
+    margin-top:10px;
+    cursor:pointer;
+    color:blue;
+}
+
+/* ================= POPUP ================= */
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-content{
+    background:transparent;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    animation:scaleUp 0.5s ease;
+}
+
+.popup img{
+    width:200px;
+    margin-top:15px;
+}
+
+/* ================= BUBBLES ================= */
+.bubble{
+    position:absolute;
+    bottom:-100px;
+    width:40px;
+    height:40px;
+    background:rgba(255,255,255,0.2);
+    border-radius:50%;
+    animation:rise 10s infinite ease-in;
+}
+
+/* ================= KEYFRAMES ================= */
+@keyframes rise{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-120vh);}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes fadeOut{
+    to{opacity:0;}
+}
+
+@keyframes slideDown{
+    from{transform:translateY(-50px); opacity:0;}
+    to{transform:translateY(0); opacity:1;}
+}
+
+@keyframes zoomIn{
+    from{transform:scale(0.2); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px #00ffff,0 0 20px #00ffff;}
+    to{text-shadow:0 0 20px #ff00ff,0 0 40px #ff00ff;}
+}
+
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-2px);}
+    50%{transform:translateX(2px);}
+    75%{transform:translateX(-2px);}
+    100%{transform:translateX(0);}
+}
+
+@keyframes flash{
+    0%{opacity:0;}
+    50%{opacity:0.8;}
+    100%{opacity:0;}
+}
+
+@keyframes scaleUp{
+    from{transform:scale(0.7);}
+    to{transform:scale(1);}
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-<h2>HBH Registration Form</h2>
-
-<form id="registrationForm">
-
-<label>First Name</label>
-<input type="text" required>
-
-<label>Last Name</label>
-<input type="text" required>
-
-<label>Username</label>
-<input type="text" required>
-
-<label>Password</label>
-<input type="password" id="password" required>
-
-<div class="strength">
-  <div class="strength-bar" id="strengthBar"></div>
+<!-- INTRO SCREEN -->
+<div id="introScreen">
+    <div class="intro-container">
+        <h2>Welcome to</h2>
+        <h1>HB Enterprise</h1>
+    </div>
 </div>
-<div class="strength-text" id="strengthText">Enter a strong password</div>
 
-<label>Confirm Password</label>
-<input type="password" required>
+<!-- REGISTER -->
+<div class="container" id="registerBox">
+<h2>Register</h2>
+<input type="text" id="regName" placeholder="First Name">
+<input type="text" id="regName" placeholder="Last Name">
+<input type="text" id="regPhone No." placeholder="Phone No.">
+<input type="email" id="regEmail" placeholder="Email">
+<input type="password" id="regPassword" placeholder="Password">
+<button onclick="register()">Register</button>
+<div class="link" onclick="showLogin()">Already have account? Login</div>
+</div>
 
-<label>Email</label>
-<input type="email" required>
+<!-- LOGIN -->
+<div class="container" id="loginBox" style="display:none;">
+<h2>Login</h2>
+<input type="email" id="loginEmail" placeholder="Email">
+<input type="password" id="loginPassword" placeholder="Password">
+<button onclick="login()">Login</button>
+<div class="link" onclick="showRegister()">Don't have account? Register</div>
+</div>
 
-<label>Phone Number</label>
-<input type="tel" required>
-
-<label>Date of Birth</label>
-<input type="date" required>
-
-<label>Gender</label>
-<select required>
-  <option value="">Select Gender</option>
-  <option>Male</option>
-  <option>Female</option>
-  <option>Other</option>
-</select>
-
-<label>Country</label>
-<select required>
-  <option value="">Select Country</option>
-  <option>India</option>
-  <option>USA</option>
-  <option>UK</option>
-  <option>Canada</option>
-  <option>Australia</option>
-</select>
-
-<label>Address</label>
-<textarea rows="3" required></textarea>
-
-<button type="submit">Register</button>
-
-</form>
+<!-- QR POPUP -->
+<div class="popup" id="qrPopup">
+<div class="popup-content">
+<h3>Official HB ENTERPRISE</h3>
+<p>Scan this QR to join our secure group.</p>
+<img src="hbh-qr.png" alt="WhatsApp QR">
+<br><br>
+<button onclick="closePopup()">Close</button>
+</div>
 </div>
 
 <script>
-/* Light Interchanging Background Colors */
-const colors = [
-  "#BFEFFF",   // Light Sky Blue
-  "#98FB98",   // Light Lime Green
-  "#FFFACD"    // Light Yellow
-];
 
-let index = 0;
-
-function changeBackground() {
-  document.body.style.background = colors[index];
-  index = (index + 1) % colors.length;
+function showLogin(){
+    document.getElementById("registerBox").style.display="none";
+    document.getElementById("loginBox").style.display="block";
 }
 
-setInterval(changeBackground, 3000);
-changeBackground();
+function showRegister(){
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("registerBox").style.display="block";
+}
 
-/* Password Strength Checker */
-const passwordInput = document.getElementById('password');
-const strengthBar = document.getElementById('strengthBar');
-const strengthText = document.getElementById('strengthText');
+function register(){
+    let name=document.getElementById("regName").value.trim();
+    let email=document.getElementById("regEmail").value.trim();
+    let password=document.getElementById("regPassword").value.trim();
 
-passwordInput.addEventListener('input', () => {
-  let strength = 0;
-  const password = passwordInput.value;
+    if(name==="" || email==="" || password===""){
+        alert("Please fill all fields");
+        return;
+    }
 
-  if(password.length >= 8) strength++;
-  if(/[A-Z]/.test(password)) strength++;
-  if(/[a-z]/.test(password)) strength++;
-  if(/[0-9]/.test(password)) strength++;
-  if(/[\W_]/.test(password)) strength++;
+    localStorage.setItem("user",JSON.stringify({name,email,password}));
+    alert("Registration successful! Please login.");
+    showLogin();
+}
 
-  if(strength <= 2){
-    strengthBar.style.width = '30%';
-    strengthBar.style.background = 'red';
-    strengthText.textContent = 'Weak';
-  } 
-  else if(strength <= 4){
-    strengthBar.style.width = '60%';
-    strengthBar.style.background = 'orange';
-    strengthText.textContent = 'Medium';
-  } 
-  else {
-    strengthBar.style.width = '100%';
-    strengthBar.style.background = 'green';
-    strengthText.textContent = 'Strong';
-  }
-});
+function login(){
+    let email=document.getElementById("loginEmail").value.trim();
+    let password=document.getElementById("loginPassword").value.trim();
+    let savedUser=JSON.parse(localStorage.getItem("user"));
+
+    if(!savedUser){
+        alert("You have not registered yet!");
+        return;
+    }
+
+    if(email===savedUser.email && password===savedUser.password){
+
+        // Hide login form
+        document.getElementById("loginBox").style.display="none";
+
+        // Show animation
+        let intro=document.getElementById("introScreen");
+        intro.style.display="flex";
+
+        // After 7 seconds → show QR popup
+        setTimeout(()=>{
+            intro.style.display="none";
+            document.getElementById("qrPopup").style.display="flex";
+        },7000);
+
+    }else{
+        alert("Incorrect Email or Password");
+    }
+}
+
+function closePopup(){
+    document.getElementById("qrPopup").style.display="none";
+}
+
+/* Background bubbles */
+for(let i=0;i<15;i++){
+    let bubble=document.createElement("div");
+    bubble.classList.add("bubble");
+    bubble.style.left=Math.random()*100+"%";
+    bubble.style.width=bubble.style.height=Math.random()*60+20+"px";
+    bubble.style.animationDuration=Math.random()*5+5+"s";
+    document.body.appendChild(bubble);
+}
 </script>
 
 </body>
