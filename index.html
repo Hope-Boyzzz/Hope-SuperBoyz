@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login & Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container" id="container">
+
+    <!-- SIGN UP -->
+    <div class="form-container sign-up">
+        <form id="signUpForm">
+            <h1>Create Account</h1>
+
+            <input type="text" id="suName" placeholder="Name">
+            <span id="nameError" class="error-message"></span>
+
+            <input type="email" id="suEmail" placeholder="Email">
+            <span id="emailError" class="error-message"></span>
+
+            <input type="password" id="suPassword" placeholder="Password">
+            <span id="passwordError" class="error-message"></span>
+
+            <button type="submit">Sign Up</button>
+        </form>
+    </div>
+
+    <!-- SIGN IN -->
+    <div class="form-container sign-in">
+        <form id="signInForm">
+            <h1>Sign In</h1>
+
+            <input type="email" id="siEmail" placeholder="Email">
+            <span id="signInEmailError" class="error-message"></span>
+
+            <input type="password" id="siPassword" placeholder="Password">
+            <span id="signInPasswordError" class="error-message"></span>
+
+            <button type="submit">Sign In</button>
+        </form>
+    </div>
+
+    <!-- TOGGLE -->
+    <div class="toggle-container">
+        <div class="toggle">
+
+            <div class="toggle-panel toggle-left">
+                <h1>Welcome Back!</h1>
+                <p>Enter your details to sign in</p>
+                <button type="button" class="hidden" id="login">Sign In</button>
+            </div>
+
+            <div class="toggle-panel toggle-right">
+                <h1>Hello, Friend!</h1>
+                <p>Register with your details</p>
+                <button type="button" class="hidden" id="register">Sign Up</button>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <p id="popup-message"></p>
+        <button type="button" id="closePopup">OK</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
