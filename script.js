@@ -25,9 +25,26 @@ closePopup.addEventListener("click", () => {
     popup.classList.remove("show");
 });
 
+// ================================
+// AUTH STORAGE FUNCTIONS
+// ================================
+function getUsers(){
+    return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function saveUsers(users){
+    localStorage.setItem("users", JSON.stringify(users));
+}
+
+// ================================
+// VALIDATION PATTERNS
+// ================================
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const passwordPattern = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
 
+// ================================
+// SIGN UP (STRICT)
+// ================================
 document.getElementById("signUpForm").addEventListener("submit", function(e){
     e.preventDefault();
     let valid = true;
@@ -44,26 +61,67 @@ document.getElementById("signUpForm").addEventListener("submit", function(e){
     emailError.textContent="";
     passwordError.textContent="";
 
-    if(name.value.trim().length < 3){
+    const trimmedName = name.value.trim();
+    const trimmedEmail = email.value.trim();
+    const trimmedPassword = password.value.trim();
+
+    if(trimmedName.length < 3){
         nameError.textContent="Name must be at least 3 characters";
         valid=false;
     }
 
-    if(!emailPattern.test(email.value.trim())){
+    if(!emailPattern.test(trimmedEmail)){
         emailError.textContent="Enter valid email";
         valid=false;
     }
 
-    if(!passwordPattern.test(password.value.trim())){
+    if(!passwordPattern.test(trimmedPassword)){
         passwordError.textContent="Password must be 8+ chars, 1 uppercase, 1 number";
         valid=false;
     }
 
-    if(valid){
-        showPopup("Sign Up Done ✅");
+    if(!valid) return;
+
+    const users = getUsers();
+
+    // 🚫 Prevent duplicate email (UPDATED SECTION)
+    const existingUser = users.find(user => user.email === trimmedEmail);
+
+    if(existingUser){
+        emailError.textContent = "Email already registered! Redirecting to Sign In...";
+
+        // 🔥 Auto move to Sign In (design untouched)
+        setTimeout(() => {
+            container.classList.remove("active"); // slide animation
+
+            // Auto-fill email
+            document.getElementById("siEmail").value = trimmedEmail;
+
+            // Focus password field
+            document.getElementById("siPassword").focus();
+
+        }, 1200);
+
+        return;
     }
+
+    // Save new user
+    users.push({
+        name: trimmedName,
+        email: trimmedEmail,
+        password: trimmedPassword
+    });
+
+    saveUsers(users);
+
+    showPopup("Account created successfully ✅");
+
+    document.getElementById("signUpForm").reset();
 });
 
+// ================================
+// SIGN IN (STRICT)
+// ================================
 document.getElementById("signInForm").addEventListener("submit", function(e){
     e.preventDefault();
     let valid = true;
@@ -77,19 +135,35 @@ document.getElementById("signInForm").addEventListener("submit", function(e){
     emailError.textContent="";
     passwordError.textContent="";
 
-    if(!emailPattern.test(email.value.trim())){
+    const trimmedEmail = email.value.trim();
+    const trimmedPassword = password.value.trim();
+
+    if(!emailPattern.test(trimmedEmail)){
         emailError.textContent="Enter valid email";
         valid=false;
     }
 
-    if(password.value.trim()===""){
+    if(trimmedPassword === ""){
         passwordError.textContent="Password cannot be empty";
         valid=false;
     }
 
-    if(valid){
-        showPopup("Sign In Done ✅");
+    if(!valid) return;
+
+    const users = getUsers();
+
+    const validUser = users.find(
+        user => user.email === trimmedEmail && user.password === trimmedPassword
+    );
+
+    if(!validUser){
+        passwordError.textContent="Invalid email or password";
+        return;
     }
+
+    showPopup("Welcome back, " + validUser.name + " 🎉");
+
+    document.getElementById("signInForm").reset();
 });
 
 });
