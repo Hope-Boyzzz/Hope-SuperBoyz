@@ -8,87 +8,105 @@
 }
 
 body{
-    background:linear-gradient(to right,#e2e2e2,#c9d6ff);
+    background:
+        linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)),
+        url("background.jpg") no-repeat center center;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
     display:flex;
     justify-content:center;
     align-items:center;
     height:100vh;
 }
 
+/* Main container */
 .container{
-    background:#fff;
-    border-radius:30px;
-    box-shadow:0 5px 15px rgba(0,0,0,0.35);
-    position:relative;
-    overflow:hidden;
     width:768px;
     max-width:100%;
     min-height:480px;
+    position:relative;
+    overflow:hidden;
+    background: transparent;
+    box-shadow:0 5px 15px rgba(0,0,0,0.35);
+    border-radius:0;
 }
 
-/* FORM SECTIONS */
+/* Form containers */
 .form-container{
     position:absolute;
     top:0;
     height:100%;
-    width:50%;
-    transition:all 0.6s ease-in-out;
+    width:50%; /* each form takes 50% of container */
+    transition: all 0.6s ease-in-out;
 }
 
+/* Sign-in (left) */
 .sign-in{
     left:0;
     z-index:2;
+    transform:translateX(0);
+    opacity:1;
 }
 
+/* Slide left out when active */
 .container.active .sign-in{
-    transform:translateX(100%);
-}
-
-.sign-up{
-    left:0;
+    transform:translateX(-100%);
     opacity:0;
     z-index:1;
 }
 
-.container.active .sign-up{
-    transform:translateX(100%);
-    opacity:1;
-    z-index:5;
+/* Sign-up (start fully offscreen right) */
+.sign-up{
+    left:100%; /* start completely offscreen */
+    z-index:1;
+    width:50%; /* original width */
+    transform:translateX(0);
+    opacity:0;
 }
 
+/* Slide in into left half when active */
+.container.active .sign-up{
+    transform:translateX(-100%); /* moves into place */
+    opacity:1;
+    z-index:2;
+}
+
+/* Form styling (glass effect) */
 form{
-    background:#ffffff;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-direction:column;
-    padding:0 40px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
     height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
     text-align:center;
+    padding:0 40px;
 }
 
 input{
-    background:#eee;
-    border:none;
-    margin:8px 0;
-    padding:10px 15px;
-    font-size:13px;
-    border-radius:8px;
     width:100%;
+    padding:10px 15px;
+    margin:8px 0;
+    border:none;
     outline:none;
+    border-radius:0;
+    font-size:13px;
 }
 
 button{
-    background:#512da8;
-    color:#fff;
-    font-size:12px;
+    margin-top:10px;
     padding:10px 45px;
-    border:1px solid transparent;
-    border-radius:8px;
+    font-size:12px;
     font-weight:600;
+    color:#fff;
+    background:#0f2027;
+    border:1px solid transparent;
+    border-radius:0;
     letter-spacing:0.5px;
     text-transform:uppercase;
-    margin-top:10px;
     cursor:pointer;
 }
 
@@ -97,7 +115,7 @@ button.hidden{
     border-color:#fff;
 }
 
-/* TOGGLE SIDE */
+/* Toggle container */
 .toggle-container{
     position:absolute;
     top:0;
@@ -105,25 +123,25 @@ button.hidden{
     width:50%;
     height:100%;
     overflow:hidden;
-    transition:all 0.6s ease-in-out;
-    border-radius:30px 0 0 30px;
+    transition: all 0.6s ease-in-out;
+    border-radius:0;
     z-index:1000;
 }
 
 .container.active .toggle-container{
     transform:translateX(-100%);
-    border-radius:0 30px 30px 0;
 }
 
+/* Toggle panel */
 .toggle{
-    background:linear-gradient(to right,#5c6bc0,#512da8);
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
     height:100%;
     color:#fff;
     position:relative;
     left:-100%;
     width:200%;
     transform:translateX(0);
-    transition:all 0.6s ease-in-out;
+    transition: all 0.6s ease-in-out;
 }
 
 .container.active .toggle{
@@ -154,17 +172,13 @@ button.hidden{
     right:0;
 }
 
-/* ERROR */
+/* Optional error & popup styling */
 .error-message{
     color:red;
     font-size:12px;
     margin-top:-5px;
     margin-bottom:5px;
 }
-
-/* ========================= */
-/* 🔥 POPUP FIXED PROPERLY  */
-/* ========================= */
 
 .popup{
     position:fixed;
@@ -176,12 +190,10 @@ button.hidden{
     display:flex;
     justify-content:center;
     align-items:center;
-
     opacity:0;
     visibility:hidden;
     transition:0.3s ease;
-
-    z-index:99999; /* ABOVE EVERYTHING */
+    z-index:99999;
 }
 
 .popup.show{
@@ -192,7 +204,7 @@ button.hidden{
 .popup-content{
     background:#fff;
     padding:30px 40px;
-    border-radius:15px;
+    border-radius:0;
     text-align:center;
     transform:scale(0.8);
     transition:0.3s ease;
