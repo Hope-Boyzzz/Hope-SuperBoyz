@@ -5,11 +5,11 @@ const registerBtn = document.getElementById("register");
 const loginBtn = document.getElementById("login");
 
 registerBtn.addEventListener("click", () => {
-    container.classList.add("active");
+container.classList.add("active");
 });
 
 loginBtn.addEventListener("click", () => {
-    container.classList.remove("active");
+container.classList.remove("active");
 });
 
 const popup = document.getElementById("popup");
@@ -17,23 +17,23 @@ const popupMessage = document.getElementById("popup-message");
 const closePopup = document.getElementById("closePopup");
 
 function showPopup(message){
-    popupMessage.textContent = message;
-    popup.classList.add("show");
+popupMessage.textContent = message;
+popup.classList.add("show");
 }
 
 closePopup.addEventListener("click", () => {
-    popup.classList.remove("show");
+popup.classList.remove("show");
 });
 
 // ================================
 // AUTH STORAGE FUNCTIONS
 // ================================
 function getUsers(){
-    return JSON.parse(localStorage.getItem("users")) || [];
+return JSON.parse(localStorage.getItem("users")) || [];
 }
 
 function saveUsers(users){
-    localStorage.setItem("users", JSON.stringify(users));
+localStorage.setItem("users", JSON.stringify(users));
 }
 
 // ================================
@@ -46,124 +46,142 @@ const passwordPattern = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
 // SIGN UP (STRICT)
 // ================================
 document.getElementById("signUpForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    let valid = true;
+e.preventDefault();
+let valid = true;
 
-    const name = document.getElementById("suName");
-    const email = document.getElementById("suEmail");
-    const password = document.getElementById("suPassword");
+const name = document.getElementById("suName");
+const email = document.getElementById("suEmail");
+const password = document.getElementById("suPassword");
 
-    const nameError = document.getElementById("nameError");
-    const emailError = document.getElementById("emailError");
-    const passwordError = document.getElementById("passwordError");
+const nameError = document.getElementById("nameError");
+const emailError = document.getElementById("emailError");
+const passwordError = document.getElementById("passwordError");
 
-    nameError.textContent="";
-    emailError.textContent="";
-    passwordError.textContent="";
+nameError.textContent="";
+emailError.textContent="";
+passwordError.textContent="";
 
-    const trimmedName = name.value.trim();
-    const trimmedEmail = email.value.trim();
-    const trimmedPassword = password.value.trim();
+const trimmedName = name.value.trim();
+const trimmedEmail = email.value.trim();
+const trimmedPassword = password.value.trim();
 
-    if(trimmedName.length < 3){
-        nameError.textContent="Name must be at least 3 characters";
-        valid=false;
-    }
+if(trimmedName.length < 3){
+    nameError.textContent="Name must be at least 3 characters";
+    valid=false;
+}
 
-    if(!emailPattern.test(trimmedEmail)){
-        emailError.textContent="Enter valid email";
-        valid=false;
-    }
+if(!emailPattern.test(trimmedEmail)){
+    emailError.textContent="Enter valid email";
+    valid=false;
+}
 
-    if(!passwordPattern.test(trimmedPassword)){
-        passwordError.textContent="Password must be 8+ chars, 1 uppercase, 1 number";
-        valid=false;
-    }
+if(!passwordPattern.test(trimmedPassword)){
+    passwordError.textContent="Password must be 8+ chars, 1 uppercase, 1 number";
+    valid=false;
+}
 
-    if(!valid) return;
+if(!valid) return;
 
-    const users = getUsers();
+const users = getUsers();
 
-    // 🚫 Prevent duplicate email (UPDATED SECTION)
-    const existingUser = users.find(user => user.email === trimmedEmail);
+// Prevent duplicate email
+const existingUser = users.find(user => user.email === trimmedEmail);
 
-    if(existingUser){
-        emailError.textContent = "Email already registered! Redirecting to Sign In...";
+if(existingUser){
+    emailError.textContent = "Email already registered! Redirecting to Sign In...";
 
-        // 🔥 Auto move to Sign In (design untouched)
-        setTimeout(() => {
-            container.classList.remove("active"); // slide animation
+    setTimeout(() => {
+        container.classList.remove("active");
+        document.getElementById("siEmail").value = trimmedEmail;
+        document.getElementById("siPassword").focus();
+    }, 1200);
 
-            // Auto-fill email
-            document.getElementById("siEmail").value = trimmedEmail;
+    return;
+}
 
-            // Focus password field
-            document.getElementById("siPassword").focus();
+// Save to localStorage (your original system)
+users.push({
+    name: trimmedName,
+    email: trimmedEmail,
+    password: trimmedPassword
+});
 
-        }, 1200);
+saveUsers(users);
 
-        return;
-    }
-
-    // Save new user
-    users.push({
+// ================================
+// NEW: SEND DATA TO MONGODB
+// ================================
+fetch("/register", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
         name: trimmedName,
         email: trimmedEmail,
         password: trimmedPassword
-    });
+    })
+})
+.then(res => res.json())
+.then(data => {
+    console.log("Saved to MongoDB:", data);
+})
+.catch(err => {
+    console.error("MongoDB error:", err);
+});
 
-    saveUsers(users);
+showPopup("Account created successfully ✅");
 
-    showPopup("Account created successfully ✅");
+document.getElementById("signUpForm").reset();
 
-    document.getElementById("signUpForm").reset();
 });
 
 // ================================
 // SIGN IN (STRICT)
 // ================================
 document.getElementById("signInForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    let valid = true;
+e.preventDefault();
+let valid = true;
 
-    const email = document.getElementById("siEmail");
-    const password = document.getElementById("siPassword");
+const email = document.getElementById("siEmail");
+const password = document.getElementById("siPassword");
 
-    const emailError = document.getElementById("signInEmailError");
-    const passwordError = document.getElementById("signInPasswordError");
+const emailError = document.getElementById("signInEmailError");
+const passwordError = document.getElementById("signInPasswordError");
 
-    emailError.textContent="";
-    passwordError.textContent="";
+emailError.textContent="";
+passwordError.textContent="";
 
-    const trimmedEmail = email.value.trim();
-    const trimmedPassword = password.value.trim();
+const trimmedEmail = email.value.trim();
+const trimmedPassword = password.value.trim();
 
-    if(!emailPattern.test(trimmedEmail)){
-        emailError.textContent="Enter valid email";
-        valid=false;
-    }
+if(!emailPattern.test(trimmedEmail)){
+    emailError.textContent="Enter valid email";
+    valid=false;
+}
 
-    if(trimmedPassword === ""){
-        passwordError.textContent="Password cannot be empty";
-        valid=false;
-    }
+if(trimmedPassword === ""){
+    passwordError.textContent="Password cannot be empty";
+    valid=false;
+}
 
-    if(!valid) return;
+if(!valid) return;
 
-    const users = getUsers();
+const users = getUsers();
 
-    const validUser = users.find(
-        user => user.email === trimmedEmail && user.password === trimmedPassword
-    );
+const validUser = users.find(
+    user => user.email === trimmedEmail && user.password === trimmedPassword
+);
 
-    if(!validUser){
-        passwordError.textContent="Invalid email or password";
-        return;
-    }
+if(!validUser){
+    passwordError.textContent="Invalid email or password";
+    return;
+}
 
-    showPopup("Welcome back, " + validUser.name + " 🎉");
+showPopup("Welcome back, " + validUser.name + " 🎉");
 
-    document.getElementById("signInForm").reset();
+document.getElementById("signInForm").reset();
+
 });
 
 });

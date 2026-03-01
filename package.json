@@ -1,0 +1,26 @@
+{
+  "name": "tst",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/Hope-Boyzzz/Hope-SuperBoyz#readme",
+  "bugs": {
+    "url": "https://github.com/Hope-Boyzzz/Hope-SuperBoyz/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hope-Boyzzz/Hope-SuperBoyz.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "mongoose": "^9.2.3"
+  }
+}
