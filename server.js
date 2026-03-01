@@ -11,7 +11,7 @@ app.use(express.static(__dirname));
 
 // MongoDB
 // ===== MongoDB Atlas Connection =====
-mongoose.connect("mongodb+srv://lizizsangtam6009_db_user:hbhboyzzz123@hbhenterprise777.ww9nzyq.mongodb.net/?appName=HBHEnterprise777")
+mongoose.connect(process.env.MONGO_URL)
 .then(() => console.log("MongoDB Atlas Connected"))
 .catch(err => console.log("Connection error:", err));
 
