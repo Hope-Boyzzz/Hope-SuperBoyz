@@ -1,56 +1,70 @@
+/* Reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Background */
 body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background: linear-gradient(135deg, #1d4350, #a43931);
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
 }
 
+/* Make your existing container a box */
 .portfolio-container {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(15px);
-    padding: 40px;
+    background: white;
     width: 90%;
-    max-width: 800px;
-    border-radius: 12px;
-    text-align: center;
-    color: white;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    max-width: 700px;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
 }
 
+/* Headings */
+.portfolio-container h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.portfolio-container p {
+    text-align: center;
+    margin-bottom: 20px;
+    color: gray;
+}
+
+/* Sections */
 .section {
-    margin-top: 25px;
+    margin-top: 20px;
 }
 
 .section h2 {
-    margin-bottom: 10px;
-    border-bottom: 1px solid rgba(255,255,255,0.3);
+    margin-bottom: 8px;
+    border-bottom: 2px solid #eee;
     padding-bottom: 5px;
 }
 
 .section ul {
-    list-style: none;
+    padding-left: 20px;
 }
 
 .section ul li {
     margin: 5px 0;
 }
 
+/* Button */
 .logout-btn {
-    margin-top: 30px;
-    padding: 10px 30px;
+    margin-top: 25px;
+    padding: 10px 25px;
     background: #50c878;
     border: none;
     border-radius: 5px;
-    font-weight: bold;
     cursor: pointer;
+    font-weight: bold;
 }
 
 .logout-btn:hover {

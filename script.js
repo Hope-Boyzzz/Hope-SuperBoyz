@@ -187,7 +187,6 @@ document.getElementById("signInForm").addEventListener("submit", async function(
         console.error("Login error:", error);
         passwordError.textContent = "Server error. Try again.";
     }
-
 const forgotLink = document.getElementById("forgotPasswordLink");
 
 if (forgotLink) {
@@ -221,31 +220,5 @@ if (forgotLink) {
     });
 }
 
-});
-// FORGOT PASSWORD
-document.getElementById("forgotPasswordLink").addEventListener("click", async function(e){
-    e.preventDefault();
-
-    const email = prompt("Enter your registered email:");
-    if(!email) return;
-
-    const newPassword = prompt("Enter your new password:");
-    if(!newPassword) return;
-
-    try {
-        const response = await fetch("/forgot-password", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ email, newPassword })
-        });
-
-        const data = await response.json();
-        alert(data.message);
-
-    } catch (error) {
-        alert("Server error");
-    }
 });
 });
