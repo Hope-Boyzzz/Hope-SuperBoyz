@@ -15,27 +15,60 @@ mongoose.connect(process.env.MONGO_URL)
 .then(() => console.log("MongoDB Atlas Connected"))
 .catch(err => console.log("Connection error:", err));
 
-// Register user
-app.post("/register", async (req, res) => {
+// Login user
+app.post("/login", async (req, res) => {
     try {
-        const { name, email, password } = req.body;
+        const email = req.body.email;
+        const password = req.body.password;
 
-        const newUser = new User({
-            name,
-            email,
-            password
-        });
+        if (!email || !password) {
+            return res.status(400).json({ message: "Email and password required" });
+        }
 
-        await newUser.save();
+        const user = await User.findOne({ email: email });
 
-        res.json({ message: "User registered successfully" });
+        if (!user) {
+            return res.status(400).json({ message: "User not found" });
+        }
+
+        if (user.password !== password) {
+            return res.status(400).json({ message: "Incorrect password" });
+        }
+
+        return res.json({ name: user.name });
+
     } catch (error) {
-        res.status(500).json({ message: "Error saving user" });
+        console.log("LOGIN ERROR:", error);
+        return res.status(500).json({ message: "Server error" });
+    }
+});
+app.post("/forgot-password", async (req, res) => {
+    try {
+        const { email, newPassword } = req.body;
+
+        if (!email || !newPassword) {
+            return res.status(400).json({ message: "Email and new password required" });
+        }
+
+        const user = await User.findOne({ email });
+
+        if (!user) {
+            return res.status(400).json({ message: "User not found" });
+        }
+
+        user.password = newPassword;
+        await user.save();
+
+        res.json({ message: "Password updated successfully ✅" });
+
+    } catch (error) {
+        console.log("Forgot password error:", error);
+        res.status(500).json({ message: "Server error" });
     }
 });
 
-const PORT = process.env.PORT || 3000;
 
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-    console.log("Server running on port" + PORT);
+    console.log("Server running on port " + PORT);
 });

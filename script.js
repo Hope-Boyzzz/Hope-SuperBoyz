@@ -139,49 +139,53 @@ document.getElementById("signUpForm").reset();
 // ================================
 // SIGN IN (STRICT)
 // ================================
-document.getElementById("signInForm").addEventListener("submit", function(e){
-e.preventDefault();
-let valid = true;
+document.getElementById("signInForm").addEventListener("submit", async function(e){
+    e.preventDefault();
 
-const email = document.getElementById("siEmail");
-const password = document.getElementById("siPassword");
+    const email = document.getElementById("siEmail").value.trim();
+    const password = document.getElementById("siPassword").value.trim();
 
-const emailError = document.getElementById("signInEmailError");
-const passwordError = document.getElementById("signInPasswordError");
+    const emailError = document.getElementById("signInEmailError");
+    const passwordError = document.getElementById("signInPasswordError");
 
-emailError.textContent="";
-passwordError.textContent="";
+    emailError.textContent = "";
+    passwordError.textContent = "";
 
-const trimmedEmail = email.value.trim();
-const trimmedPassword = password.value.trim();
+    if(!email){
+        emailError.textContent = "Email cannot be empty";
+        return;
+    }
 
-if(!emailPattern.test(trimmedEmail)){
-    emailError.textContent="Enter valid email";
-    valid=false;
-}
+    if(!password){
+        passwordError.textContent = "Password cannot be empty";
+        return;
+    }
 
-if(trimmedPassword === ""){
-    passwordError.textContent="Password cannot be empty";
-    valid=false;
-}
+    try {
+        const response = await fetch("https://hope-superboyz.onrender.com/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email, password })
+        });
 
-if(!valid) return;
+        const data = await response.json();
 
-const users = getUsers();
+        if(response.ok){
+            showPopup("Welcome back, " + data.name + " 🎉");
 
-const validUser = users.find(
-    user => user.email === trimmedEmail && user.password === trimmedPassword
-);
+            setTimeout(() => {
+                window.location.href = "portfolio.html";
+            }, 1500);
 
-if(!validUser){
-    passwordError.textContent="Invalid email or password";
-    return;
-}
+        } else {
+            passwordError.textContent = data.message;
+        }
 
-showPopup("Welcome back, " + validUser.name + " 🎉");
-
-document.getElementById("signInForm").reset();
-
+    } catch (error) {
+        console.error("Login error:", error);
+        passwordError.textContent = "Server error. Try again.";
+    }
 });
-
 });
