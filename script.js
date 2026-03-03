@@ -162,7 +162,7 @@ document.getElementById("signInForm").addEventListener("submit", async function(
     }
 
     try {
-        const response = await fetch("https://hope-superboyz.onrender.com/login", {
+        const response = await fetch("/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -186,6 +186,66 @@ document.getElementById("signInForm").addEventListener("submit", async function(
     } catch (error) {
         console.error("Login error:", error);
         passwordError.textContent = "Server error. Try again.";
+    }
+
+const forgotLink = document.getElementById("forgotPasswordLink");
+
+if (forgotLink) {
+    forgotLink.addEventListener("click", async function(e){
+        e.preventDefault();
+
+        console.log("Forgot clicked");
+
+        const email = prompt("Enter your registered email:");
+        if (!email) return;
+
+        const newPassword = prompt("Enter your new password:");
+        if (!newPassword) return;
+
+        try {
+            const response = await fetch("/forgot-password", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ email, newPassword })
+            });
+
+            const data = await response.json();
+            alert(data.message);
+
+        } catch (error) {
+            console.log(error);
+            alert("Server error");
+        }
+    });
+}
+
+});
+// FORGOT PASSWORD
+document.getElementById("forgotPasswordLink").addEventListener("click", async function(e){
+    e.preventDefault();
+
+    const email = prompt("Enter your registered email:");
+    if(!email) return;
+
+    const newPassword = prompt("Enter your new password:");
+    if(!newPassword) return;
+
+    try {
+        const response = await fetch("/forgot-password", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email, newPassword })
+        });
+
+        const data = await response.json();
+        alert(data.message);
+
+    } catch (error) {
+        alert("Server error");
     }
 });
 });
