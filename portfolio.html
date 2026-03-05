@@ -32,7 +32,7 @@
 <!-- Main Content -->
 <div class="main">
 
-<h1>Welcome to your Portfolio</h1>
+<h1>Welcome to HBH Webpage</h1>
 <p>Manage your projects and profile here.</p>
 
 <div class="cards">
@@ -63,6 +63,22 @@
 </div>
 
 </div>
+<div id="profile" class="section" style="display:none">
+
+<h2>Profile</h2>
+
+<p>Name: <span id="profileName"></span></p>
+<p>Email: <span id="profileEmail"></span></p>
+
+</div>
+<div id="profile" class="section" style="display:none">
+
+<h2>Profile</h2>
+
+<p>Name: <span id="profileName"></span></p>
+<p>Email: <span id="profileEmail"></span></p>
+
+</div>
 </div>
 
 </div>
@@ -73,6 +89,28 @@ function logout(){
 window.location.href = "index.html";
 }
 
+function showSection(section){
+
+document.querySelectorAll(".section").forEach(sec=>{
+sec.style.display="none";
+});
+
+document.getElementById(section).style.display="block";
+
+}
+
+const name = localStorage.getItem("userName");
+const email = localStorage.getItem("userEmail");
+
+if(name){
+document.getElementById("profileName").textContent = name;
+}
+
+if(email){
+document.getElementById("profileEmail").textContent = email;
+}
+
+</script>
 </script>
 
 </body>

@@ -173,13 +173,18 @@ document.getElementById("signInForm").addEventListener("submit", async function(
         const data = await response.json();
 
         if(response.ok){
-            showPopup("Welcome back, " + data.name + " 🎉");
 
-            setTimeout(() => {
-                window.location.href = "portfolio.html";
-            }, 1500);
+        localStorage.setItem("userName", data.name);
+        localStorage.setItem("userEmail", email);
 
-        } else {
+        showPopup("Welcome back, " + data.name + " 🎉");
+
+        setTimeout(() => {
+           window.location.href = "portfolio.html";
+         },1500);
+
+            }
+         else {
             passwordError.textContent = data.message;
         }
 
