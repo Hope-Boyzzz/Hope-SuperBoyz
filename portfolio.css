@@ -5,7 +5,7 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Montserrat', Arial, sans-serif;
     background: linear-gradient(135deg, #1d4350, #a43931);
     min-height: 100vh;
     padding: 40px;
@@ -55,4 +55,81 @@ header p {
 .member p {
     margin-bottom: 6px;
     color: #444;
+}
+
+
+/* ================= DASHBOARD SECTION ================= */
+
+.dashboard{
+    display:flex;
+    height:100vh;
+    width:100%;
+    color:white;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:220px;
+    background:#111;
+    padding:25px;
+    border-radius:10px;
+}
+
+.sidebar h2{
+    margin-bottom:30px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    padding:12px;
+    margin-bottom:10px;
+    cursor:pointer;
+    background:#1f1f1f;
+    transition:0.3s;
+    border-radius:6px;
+}
+
+.sidebar li:hover{
+    background:#333;
+}
+
+.logout{
+    background:#e63946;
+    color:white;
+}
+
+/* Main content */
+
+.main{
+    flex:1;
+    padding:40px;
+}
+
+/* Cards grid */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    margin-top:20px;
+}
+
+/* Individual cards */
+
+.card{
+    background:white;
+    color:black;
+    padding:40px;
+    border-radius:10px;
+    text-align:center;
+    transition:0.3s;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.card:hover{
+    transform:scale(1.05);
 }

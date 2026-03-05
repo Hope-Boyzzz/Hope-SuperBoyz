@@ -1,52 +1,79 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Team Portfolio</title>
-    <link rel="stylesheet" href="portfolio.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Dashboard</title>
+
+<link rel="stylesheet" href="portfolio.css">
+
 </head>
-<body><header>
-    <h1>Our Team Portfolio</h1>
-    <p>Creative Web Developers</p>
-</header>
 
-<section class="team">
+<body>
 
-    <div class="member">
-        <h2>Team leader</h2>
-        <p>Tanwang Konyak</p>
-        <p>Frontend Developer & Backend Developer</p>
-        <p>HTML | CSS | JavaScript | mongodb</p>
-    </div>
+<div class="dashboard">
 
-    <div class="member">
-        <h2>Member One</h2>
-        <p>Mongko Samuel</p>
-        <p>Frontend Developer</p>
-        <p>HTML | CSS | JavaScript</p>
-    </div>
+<!-- Sidebar -->
+<div class="sidebar">
 
-    <div class="member">
-        <h2>Member Two</h2>
-        <p>Teithuvi Nukhu</p>
-        <p>Frontend Developer</p>
-        <p>HTML | CSS | JavaScript</p>
-    </div>
+<h2>Group Three</h2>
 
-    <div class="member">
-        <h2>Member Three</h2>
-        <p>Lizi Sangtam</p>
-        <p>Backend Developer</p>
-        <p>Node.js | MongoDB</p>
-    </div>
+<ul>
+<li onclick="showSection('home')">Home</li>
+<li onclick="showSection('projects')">Projects</li>
+<li onclick="showSection('profile')">Profile</li>
+<li onclick="showSection('settings')">Settings</li>
+<li class="logout" onclick="logout()">Logout</li>
+</ul>
 
-    <div class="member">
-        <h2>Member Four</h2>
-        <p>Pechyeyhun Kent</p>
-        <p>Backend Developer</p>
-        <p>Node.js | MongoDB</p>
-    </div>
+</div>
 
-</section>
+
+<!-- Main Content -->
+<div class="main">
+
+<h1>Welcome to your Portfolio</h1>
+<p>Manage your projects and profile here.</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>Tanwang Konyak</h3>
+<p>Overview</p>
+</div>
+
+<div class="card">
+<h3>Mongko Samuel</h3>
+<p>Frontend Development</p>
+</div>
+
+<div class="card">
+<h3>Teithuvi Nukhu</h3>
+<p>Frontend Development</p>
+</div>
+
+<div class="card">
+<h3>Lizi Sangtam</h3>
+<p>Backend Development</p>
+</div>
+
+<div class="card">
+<h3>Pechyeyhun Kent</h3>
+<p>Backend Development</p>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+function logout(){
+window.location.href = "index.html";
+}
+
+</script>
 
 </body>
 </html>
