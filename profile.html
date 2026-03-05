@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>User Profile</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#1d4350,#a43931);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.profile-card{
+background:white;
+padding:40px;
+width:350px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+text-align:center;
+}
+
+.profile-pic{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:15px;
+}
+
+input{
+width:90%;
+padding:8px;
+margin:8px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+margin-top:10px;
+padding:10px 15px;
+border:none;
+background:#1d4350;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#16343e;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="profile-card">
+
+<img id="profilePic" class="profile-pic" src="https://i.pravatar.cc/150">
+
+<h2>User Profile</h2>
+
+<input type="file" id="uploadPic">
+
+<input type="text" id="profileName">
+
+<input type="email" id="profileEmail" disabled>
+
+<br>
+
+<button onclick="saveProfile()">Save</button>
+
+<button onclick="goBack()">Back</button>
+
+</div>
+
+<script>
+
+const name = localStorage.getItem("userName");
+const email = localStorage.getItem("userEmail");
+const pic = localStorage.getItem("profilePic");
+
+if(name){
+document.getElementById("profileName").value = name;
+}
+
+if(email){
+document.getElementById("profileEmail").value = email;
+}
+
+if(pic){
+document.getElementById("profilePic").src = pic;
+}
+
+document.getElementById("uploadPic").addEventListener("change", function(){
+
+const file = this.files[0];
+
+const reader = new FileReader();
+
+reader.onload = function(e){
+document.getElementById("profilePic").src = e.target.result;
+localStorage.setItem("profilePic", e.target.result);
+}
+
+reader.readAsDataURL(file);
+
+});
+
+function saveProfile(){
+
+const newName = document.getElementById("profileName").value;
+
+localStorage.setItem("userName", newName);
+
+alert("Profile updated!");
+
+}
+
+function goBack(){
+
+window.location.href="portfolio.html";
+
+}
+
+</script>
+
+</body>
+</html>
